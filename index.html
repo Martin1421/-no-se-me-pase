@@ -106,5 +106,46 @@ $('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{ty
 $('clearData').onclick=()=>{if(confirm('¿Seguro que quieres borrar todos los datos guardados en este dispositivo?')){data={tasks:[],meds:[],notes:[]};save();render()}};
 function checkReminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;let now=new Date(),date=now.toISOString().slice(0,10),time=now.toTimeString().slice(0,5);data.tasks.forEach(x=>{if(!x.done&&x.date===date&&x.time===time&&!x.notified){new Notification('No se me pase',{body:x.text});x.notified=true;save()}});data.meds.forEach(x=>{if(x.time===time&&(!x.start||x.start<=date)&&!x.lastNotice){new Notification('Recordatorio',{body:x.name});x.lastNotice=date}});save()}
 setInterval(checkReminders,30000);render();
+</>const voiceBtn = document.createElement('button');
+
+voiceBtn.type = 'button';
+
+voiceBtn.textContent = '🎙️ Hablar';
+
+voiceBtn.style.margin = '10px 0';
+
+voiceBtn.style.background = '#e7efeb';
+
+voiceBtn.style.color = '#183c35';
+
+document.getElementById('taskText').after(voiceBtn);
+
+voiceBtn.onclick = () => {
+
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!Speech) {
+
+    alert('Tu navegador no admite reconocimiento de voz.');
+
+    return;
+
+  }
+
+  const recognition = new Speech();
+
+  recognition.lang = 'es-ES';
+
+  recognition.onresult = (event) => {
+
+    document.getElementById('taskText').value +=
+
+      event.results[0][0].transcript;
+
+  };
+
+  recognition.start();
+
+};
 </script>
 </body></html>
