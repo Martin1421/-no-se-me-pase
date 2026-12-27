@@ -2,80 +2,109 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#183c35">
 <title>No se me pase</title>
 <style>
-:root{--ink:#183c35;--muted:#75817c;--bg:#f5f7f4;--card:#fff;--line:#e6ebe7;--accent:#dcebe3;--danger:#a54444}
+:root{--ink:#183c35;--ink2:#24584d;--bg:#f4f7f5;--card:#fff;--line:#dce7e1;--muted:#66756f;--accent:#dcebe3;--danger:#a54444}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#202a26;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:560px;margin:auto;padding:26px 18px 48px}
-header{display:flex;align-items:center;gap:12px;margin:10px 0 28px}.mark{width:44px;height:44px;border-radius:15px;background:var(--ink);color:white;display:grid;place-items:center;font-size:23px}
-h1{font-size:23px;margin:0;color:var(--ink);letter-spacing:-.6px}header p{margin:3px 0 0;color:var(--muted);font-size:13px}
-h2{font-size:16px;margin:0 0 13px;color:var(--ink)}
-.panel,.item{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:17px;margin-bottom:16px;box-shadow:0 5px 20px #1c3b3010}
-textarea{width:100%;resize:vertical;min-height:75px;border:0;outline:0;font:inherit;color:#202a26;background:transparent}
-textarea::placeholder{color:#a0aaa4}
-.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
-input[type=date]{border:1px solid var(--line);border-radius:11px;padding:10px;color:#42524a;background:white;font:inherit;flex:1;min-width:135px}
-button{border:0;border-radius:12px;padding:11px 15px;font:600 14px inherit;cursor:pointer}
-.primary{background:var(--ink);color:white}.voice{background:var(--accent);color:var(--ink)}.small{background:#f1f4f1;color:#4a5a52;padding:8px 10px}.delete{color:var(--danger);background:#fff1f1}
-button:disabled{opacity:.5;cursor:default}
-.tabs{display:flex;gap:8px;margin:16px 0}.tab{background:#edf1ed;color:#65736b}.tab.active{background:var(--ink);color:white}
-.item{display:flex;gap:12px;align-items:flex-start;padding:15px;margin-bottom:10px}
-.item input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--ink)}
-.task{flex:1;min-width:0}.task p{margin:0;line-height:1.4;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin-top:7px}.done p{text-decoration:line-through;color:#89948e}
-.empty{text-align:center;padding:30px 12px;color:var(--muted);background:#fff;border:1px dashed #dce4de;border-radius:17px}
-.notice{font-size:12px;color:var(--muted);line-height:1.5;margin:18px 3px}
-#status{font-size:12px;color:var(--muted);min-height:18px;margin-top:8px}
+main{max-width:620px;margin:auto;padding:22px 16px 48px}
+header{display:flex;align-items:center;gap:12px;margin:8px 0 22px}
+.logo{width:46px;height:46px;border-radius:15px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:23px}
+h1{font-size:23px;margin:0;color:var(--ink);letter-spacing:-.4px}header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.panel,.item,.stat{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.panel{padding:17px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 13px;color:var(--ink)}
+textarea,input,select{font:inherit;width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;color:#202a26}
+textarea{min-height:82px;resize:vertical}input[type=checkbox]{width:19px;height:19px;accent-color:var(--ink)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+button{border:0;border-radius:12px;padding:12px 15px;font:inherit;font-weight:600;background:#edf3ef;color:var(--ink);cursor:pointer}
+button.primary{background:var(--ink);color:white}.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0}
+.tab{padding:10px 3px;font-size:12px;background:#e8efeb}.tab.active{background:var(--ink);color:#fff}
+.item{display:flex;gap:10px;align-items:flex-start;padding:13px;margin:9px 0}
+.item input{width:19px;height:19px;margin:3px 0 0;accent-color:var(--ink)}
+.task{flex:1;min-width:0}.task p{margin:0;line-height:1.35;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin-top:6px}
+.done p{text-decoration:line-through;color:#89948e}.small{padding:7px 9px;font-size:12px;background:#fff1f1;color:var(--danger)}
+.empty{text-align:center;padding:25px 12px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:15px}
+.notice{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 3px}
+.statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{padding:12px;text-align:center}.stat b{display:block;color:var(--ink);font-size:21px}.stat span{font-size:11px;color:var(--muted)}
+.hidden{display:none!important}.section-title{display:flex;justify-content:space-between;align-items:center}
+@media(max-width:370px){.tab{font-size:11px}.controls{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
-<header><div class="mark">✓</div><div><h1>No se me pase</h1><p>Todo lo que no quieres olvidar, en un solo sitio.</p></div></header>
-<section class="panel">
-<h2>Añadir un pendiente</h2>
-<textarea id="entry" placeholder="¿Qué tienes que recordar?"></textarea>
-<div class="controls">
-<input id="date" type="date" aria-label="Fecha opcional">
-<button class="voice" id="speak" type="button">🎙 Hablar</button>
-<button class="primary" id="add" type="button">Guardar +</button>
-</div><div id="status" aria-live="polite"></div>
+<header><div class="logo">✓</div><div><h1>No se me pase</h1><p>Todo lo que no quieres olvidar, en un solo sitio.</p></div></header>
+<div class="statrow">
+ <div class="stat"><b id="pendingCount">0</b><span>Pendientes</span></div>
+ <div class="stat"><b id="todayCount">0</b><span>Para hoy</span></div>
+ <div class="stat"><b id="doneCount">0</b><span>Hechos</span></div>
+</div>
+<nav class="tabs" aria-label="Secciones">
+ <button class="tab active" data-tab="tasks">Tareas</button><button class="tab" data-tab="calendar">Agenda</button><button class="tab" data-tab="meds">Medicinas</button><button class="tab" data-tab="notes">Notas</button><button class="tab" data-tab="settings">Ajustes</button>
+</nav>
+<section id="tasks">
+ <div class="panel">
+  <h2>Añadir un pendiente</h2>
+  <textarea id="taskText" placeholder="¿Qué tienes que recordar?"></textarea>
+  <div class="controls"><input id="taskDate" type="date" aria-label="Fecha"><input id="taskTime" type="time" aria-label="Hora"></div>
+  <div class="controls"><select id="taskCategory"><option value="Personal">Personal</option><option>Trabajo</option><option>Casa</option><option>Compras</option><option>Salud</option><option>Familia</option></select><button id="addTask" class="primary">Guardar pendiente +</button></div>
+  <p id="taskStatus" class="notice" aria-live="polite"></p>
+ </div>
+ <div class="section-title"><h2>Mis pendientes</h2><select id="taskFilter" style="width:auto;padding:8px"><option value="all">Todos</option><option value="open">Pendientes</option><option value="done">Hechos</option></select></div>
+ <div id="taskList"></div>
 </section>
-<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">Tus pendientes</h2><span id="count" style="font-size:12px;color:var(--muted)"></span></div>
-<nav class="tabs"><button class="tab active" data-filter="all">Todos</button><button class="tab" data-filter="open">Pendientes</button><button class="tab" data-filter="done">Hechos</button></nav>
-<section id="list"></section>
-<p class="notice">Tus datos se guardan en este navegador y en este dispositivo. Esta versión de prueba no sincroniza entre móviles ni envía avisos cuando está cerrada.</p>
+<section id="calendar" class="hidden">
+ <div class="panel"><h2>Agenda</h2><p class="notice">Tus tareas con fecha aparecen aquí ordenadas por día.</p><div id="agendaList"></div></div>
+</section>
+<section id="meds" class="hidden">
+ <div class="panel"><h2>Recordatorio de medicación</h2>
+ <textarea id="medName" placeholder="Nombre del medicamento y pauta indicada por tu profesional sanitario"></textarea>
+ <div class="controls"><input id="medTime" type="time" aria-label="Hora del recordatorio"><input id="medStart" type="date" aria-label="Fecha de inicio"></div>
+ <button id="addMed" class="primary" style="width:100%;margin-top:10px">Guardar recordatorio</button><p class="notice">Esta sección solo organiza avisos según los datos que introduzcas; no recomienda dosis ni sustituye las indicaciones médicas.</p></div>
+ <div id="medList"></div>
+</section>
+<section id="notes" class="hidden">
+ <div class="panel"><h2>Notas personales</h2><textarea id="noteText" placeholder="Escribe aquí una idea, teléfono, lista o dato importante..."></textarea><button id="addNote" class="primary" style="width:100%;margin-top:10px">Guardar nota</button></div>
+ <div id="noteList"></div>
+</section>
+<section id="settings" class="hidden">
+ <div class="panel"><h2>Avisos</h2><p>Activa las notificaciones del navegador para recibir avisos mientras esta página esté abierta.</p><button id="enableNotifications" class="primary" style="width:100%">Activar notificaciones</button><p id="notifyStatus" class="notice" aria-live="polite"></p><button id="exportData" style="width:100%;margin-top:8px">Exportar copia de mis datos</button><p class="notice">Los datos se guardan en este navegador. No se sincronizan automáticamente entre dispositivos. Los avisos de esta primera versión requieren que la página siga abierta; las notificaciones push con la app cerrada necesitan configuración adicional de servidor.</p></div>
+ <div class="panel"><h2>Privacidad</h2><p class="notice">No introduzcas información extremadamente sensible. El repositorio contiene el código público de la aplicación; una contraseña escrita dentro del HTML no protegería realmente los datos.</p><button id="clearData" class="small">Borrar todos los datos de este dispositivo</button></div>
+</section>
+<p class="notice">Consejo: añade esta página a la pantalla de inicio de tu iPhone desde el menú Compartir de Safari. Para conservar tus datos, exporta una copia periódicamente.</p>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-let tasks=JSON.parse(localStorage.getItem('nsmsp_tasks')||'[]'), filter='all';
-const save=()=>localStorage.setItem('nsmsp_tasks',JSON.stringify(tasks));
+const KEY='no-se-me-pase-v2';
+let data={tasks:[],meds:[],notes:[]};
+try{data={...data,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(d,t)=>[d,t].filter(Boolean).join(' · ');
 function render(){
- const shown=tasks.filter(t=>filter==='all'||(filter==='open'&&!t.done)||(filter==='done'&&t.done));
- $('count').textContent=tasks.filter(t=>!t.done).length+' por hacer';
- $('list').innerHTML='';
- if(!shown.length){$('list').innerHTML='<div class="empty">No hay nada aquí todavía.<br>Apunta eso que no quieres olvidar.</div>';return}
- shown.sort((a,b)=>(a.done-b.done)||(a.date||'9999').localeCompare(b.date||'9999')||b.created-a.created);
- shown.forEach(t=>{
-  const el=document.createElement('article');el.className='item'+(t.done?' done':'');
-  const check=document.createElement('input');check.type='checkbox';check.checked=t.done;check.setAttribute('aria-label','Marcar como hecho');check.onchange=()=>{t.done=check.checked;save();render()};
-  const body=document.createElement('div');body.className='task';
-  const p=document.createElement('p');p.textContent=t.text;body.appendChild(p);
-  if(t.date){const m=document.createElement('div');m.className='meta';m.textContent='📅 '+new Date(t.date+'T12:00:00').toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});body.appendChild(m)}
-  const del=document.createElement('button');del.className='small delete';del.textContent='Borrar';del.onclick=()=>{tasks=tasks.filter(x=>x.id!==t.id);save();render()};
-  el.append(check,body,del);$('list').appendChild(el);
- });
+ const open=data.tasks.filter(x=>!x.done),today=new Date().toISOString().slice(0,10);
+ $('pendingCount').textContent=open.length;$('todayCount').textContent=open.filter(x=>x.date===today).length;$('doneCount').textContent=data.tasks.filter(x=>x.done).length;
+ const filter=$('taskFilter').value;
+ const shown=data.tasks.filter(x=>filter==='all'||(filter==='open'?!x.done:x.done)).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.time||'').localeCompare(b.time||''));
+ $('taskList').innerHTML=shown.length?shown.map(x=>`<div class="item ${x.done?'done':''}"><input type="checkbox" data-done="${x.id}" ${x.done?'checked':''}><div class="task"><p>${esc(x.text)}</p><div class="meta">${esc(x.category)}${x.date?' · '+esc(fmt(x.date,x.time)):''}</div></div><button class="small" data-del-task="${x.id}">Borrar</button></div>`).join(''):'<div class="empty">No hay pendientes en esta lista.</div>';
+ const dated=data.tasks.filter(x=>x.date).sort((a,b)=>a.date.localeCompare(b.date)||(a.time||'').localeCompare(b.time||''));
+ $('agendaList').innerHTML=dated.length?dated.map(x=>`<div class="item ${x.done?'done':''}"><div class="task"><p>${esc(x.text)}</p><div class="meta">${esc(x.date)} ${esc(x.time||'')} · ${esc(x.category)}</div></div></div>`).join(''):'<div class="empty">Todavía no tienes nada con fecha.</div>';
+ $('medList').innerHTML=data.meds.length?data.meds.map(x=>`<div class="item"><div class="task"><p>${esc(x.name)}</p><div class="meta">${esc(x.start||'Sin fecha')} ${esc(x.time||'')}</div></div><button class="small" data-del-med="${x.id}">Borrar</button></div>`).join(''):'<div class="empty">Aún no has añadido recordatorios.</div>';
+ $('noteList').innerHTML=data.notes.length?data.notes.map(x=>`<div class="item"><div class="task"><p>${esc(x.text).replace(/\n/g,'<br>')}</p><div class="meta">${esc(x.created)}</div></div><button class="small" data-del-note="${x.id}">Borrar</button></div>`).join(''):'<div class="empty">Todavía no tienes notas.</div>';
 }
-function addTask(){
- const text=$('entry').value.trim();if(!text){$('status').textContent='Escribe o dicta primero un pendiente.';return}
- tasks.push({id:Date.now()+Math.random(),text,date:$('date').value,done:false,created:Date.now()});save();$('entry').value='';$('date').value='';$('status').textContent='Guardado. ¡Ya no tienes que acordarte de memoria!';filter='all';document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));render();
-}
-$('add').onclick=addTask;
-$('entry').addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter')addTask()});
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render()});
-const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(Speech){$('speak').onclick=()=>{const r=new Speech();r.lang='es-ES';r.interimResults=false;r.onstart=()=>$('status').textContent='Te escucho…';r.onresult=e=>{$('entry').value=($('entry').value+' '+e.results[0][0].transcript).trim();$('status').textContent='Texto reconocido. Pulsa Guardar +.'};r.onerror=()=>$('status').textContent='No se pudo usar el micrófono. Comprueba los permisos del navegador.';r.start()}}
-else{$('speak').onclick=()=>$('status').textContent='El dictado no está disponible en este navegador. Puedes usar el micrófono del teclado del móvil.'}
-render();
+$('addTask').onclick=()=>{let text=$('taskText').value.trim();if(!text){$('taskStatus').textContent='Escribe primero qué tienes que recordar.';return}data.tasks.push({id:crypto.randomUUID(),text,date:$('taskDate').value,time:$('taskTime').value,category:$('taskCategory').value,done:false,notified:false});save();$('taskText').value='';$('taskDate').value='';$('taskTime').value='';$('taskStatus').textContent='Guardado en este dispositivo.';render()};
+$('taskFilter').onchange=render;
+$('taskList').onclick=e=>{let d=e.target.dataset;if(d.done){let x=data.tasks.find(t=>t.id===d.done);if(x)x.done=e.target.checked;save();render()}if(d.delTask){data.tasks=data.tasks.filter(t=>t.id!==d.delTask);save();render()}};
+$('addMed').onclick=()=>{let name=$('medName').value.trim();if(!name)return alert('Escribe el nombre o la pauta que quieres recordar.');data.meds.push({id:crypto.randomUUID(),name,time:$('medTime').value,start:$('medStart').value});save();$('medName').value='';$('medTime').value='';$('medStart').value='';render()};
+$('medList').onclick=e=>{if(e.target.dataset.delMed){data.meds=data.meds.filter(x=>x.id!==e.target.dataset.delMed);save();render()}};
+$('addNote').onclick=()=>{let text=$('noteText').value.trim();if(!text)return;data.notes.unshift({id:crypto.randomUUID(),text,created:new Date().toLocaleString('es-ES')});save();$('noteText').value='';render()};
+$('noteList').onclick=e=>{if(e.target.dataset.delNote){data.notes=data.notes.filter(x=>x.id!==e.target.dataset.delNote);save();render()}};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['tasks','calendar','meds','notes','settings'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab))});
+$('enableNotifications').onclick=async()=>{if(!('Notification'in window)){$('notifyStatus').textContent='Este navegador no permite notificaciones.';return}let p=await Notification.requestPermission();$('notifyStatus').textContent=p==='granted'?'Notificaciones permitidas. Mantén esta página abierta para recibir los avisos.':'No se han permitido las notificaciones.'};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='no-se-me-pase-copia.json';a.click();URL.revokeObjectURL(a.href)};
+$('clearData').onclick=()=>{if(confirm('¿Seguro que quieres borrar todos los datos guardados en este dispositivo?')){data={tasks:[],meds:[],notes:[]};save();render()}};
+function checkReminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;let now=new Date(),date=now.toISOString().slice(0,10),time=now.toTimeString().slice(0,5);data.tasks.forEach(x=>{if(!x.done&&x.date===date&&x.time===time&&!x.notified){new Notification('No se me pase',{body:x.text});x.notified=true;save()}});data.meds.forEach(x=>{if(x.time===time&&(!x.start||x.start<=date)&&!x.lastNotice){new Notification('Recordatorio',{body:x.name});x.lastNotice=date}});save()}
+setInterval(checkReminders,30000);render();
 </script>
 </body></html>
